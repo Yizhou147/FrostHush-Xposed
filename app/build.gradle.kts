@@ -37,6 +37,9 @@ android {
         // 不压缩 dex，方便 LSPosed 作为 Xposed 模块加载
         noCompress += "dex"
     }
+    buildFeatures {
+        buildConfig = true
+    }
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
