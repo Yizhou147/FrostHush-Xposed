@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">霜息焦点解锁</string>
+    <string name="module_description">移除 HyperOS 焦点通知白名单，让应用可显示超级岛</string>
+</resources>

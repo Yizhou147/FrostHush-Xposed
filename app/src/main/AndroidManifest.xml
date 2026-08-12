@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:label="@string/app_name"
+        android:allowBackup="false">
+
+        <!-- LSPosed 模块识别元数据 -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="@string/module_description" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <!-- 作用域：系统界面（SystemUI） -->
+        <meta-data
+            android:name="xposedscope"
+            android:value="com.android.systemui" />
+    </application>
+
+</manifest>

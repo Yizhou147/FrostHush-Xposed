@@ -1,0 +1,11 @@
+[versions]
+androidGradlePlugin = "8.12.3"
+kotlin = "2.2.21"
+xposed = "82"
+
+[libraries]
+xposed = { module = "de.robv.android.xposed:api", version.ref = "xposed" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
