@@ -37,8 +37,11 @@ android {
         // 不压缩 dex，方便 LSPosed 作为 Xposed 模块加载
         noCompress += "dex"
     }
-    buildFeatures {
-        buildConfig = true
+    packaging {
+        // 现代 API 的入口/作用域/属性文件在 META-INF/xposed 下，需合并进 APK
+        resources {
+            merges += "META-INF/xposed/*"
+        }
     }
     dependenciesInfo {
         includeInApk = false
@@ -47,5 +50,6 @@ android {
 }
 
 dependencies {
-    compileOnly(libs.xposed)
+    // LSPosed 现代 Xposed API（libxposed），版本 101
+    compileOnly(libs.libxposed)
 }

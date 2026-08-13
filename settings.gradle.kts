@@ -21,7 +21,8 @@ dependencyResolutionManagement {
         }
         google()
         mavenCentral()
-        maven("https://api.xposed.info/")
+        // libxposed 现代 API 发布在 jitpack
+        maven("https://jitpack.io")
     }
 }
 rootProject.name = "FrostHush-Xposed"
