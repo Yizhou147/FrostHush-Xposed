@@ -28,11 +28,12 @@ HyperOS 对「焦点通知 / 超级岛」有应用白名单限制：普通应用
 
 ## 代码来源
 
-本模块的实现思路与代码参考自：
+本模块的 Hook 实现参考自以下项目（宽松或同许可，可直接复用）：
 
-- [HyperCeiler](https://github.com/ReChronoRain/HyperCeiler)（系统界面 - 移除焦点通知白名单）；
-- [HyperIsland](https://github.com/1812z/HyperIsland)（UnlockAllFocusHook）；
-- [Hail（雹）](https://github.com/aistra0528/Hail)（SystemUIFocusHook）。
+- [Hail（雹）](https://github.com/aistra0528/Hail)（GPL-3.0）：`SystemUIFocusHook`——hook 目标方法与本模块一致；
+- [HyperIsland](https://github.com/1812z/HyperIsland)（MIT）：`UnlockAllFocusHook`——实现结构参考。
+
+功能设计灵感来源于 [HyperCeiler](https://github.com/ReChronoRain/HyperCeiler)（AGPL-3.0）的「系统界面 - 移除焦点通知白名单」功能；本模块**未复制 HyperCeiler 的任何代码**，仅参考其公开的功能描述（hook 同一组系统方法），功能与实现思路本身不受版权限制。
 
 ## 许可
 
