@@ -8,23 +8,32 @@ HyperOS 对「焦点通知 / 超级岛」有应用白名单限制：普通应用
 
 - 使用 LSPosed 现代 Xposed API（libxposed），`module.prop` 声明 `minApiVersion=101` / `targetApiVersion=101`。
 - 需要 **LSPosed（API 101）** 及以上版本，即约 **LSPosed 1.10** 或更新；在 LSPosed 模块列表右上角显示为 `api101`（而非 legacy）。
-- 适配 **Xiaomi HyperOS**（OS2 / OS3）的 SystemUI。
+- 适配 **Xiaomi HyperOS**（OS2 / OS3）的 SystemUI 与 XMSF。
 
 ## 使用方法
 
 1. 在 LSPosed 中启用本模块；
-2. 作用域勾选「系统界面（com.android.systemui）」；
-3. 按 LSPosed 提示重启 SystemUI（或重启手机）；
+2. 作用域勾选「系统界面（com.android.systemui）」与「XMSF（com.xiaomi.xmsf）」；
+3. 按 LSPosed 提示重启设备（或重启 SystemUI 与 XMSF）；
 4. 之后任何应用发送带 `miui.focus.param` 的焦点通知即可正常上岛。
+
+> 注意：作用域包含 XMSF 后需重启设备（或至少重启 XMSF 进程）才能生效。
 
 ## 实现原理
 
-在 SystemUI 进程中 Hook `miui.systemui.notification.NotificationSettingsManager`：
+HyperOS 对焦点通知的判定随版本变化：
 
-- `canShowFocus(Context, String)` —— 包名是否在「展示」白名单内；
-- `canCustomFocus(String)` —— 包名是否在「自定义内容」白名单内。
+- **HyperOS 2（OS2）**：SystemUI 主进程 `miui.systemui.notification.NotificationSettingsManager` 的 `canShowFocus(Context, String)` / `canCustomFocus(String)` 决定白名单，直接 Hook 强制返回 `true` 即可；
+- **HyperOS 3（OS3）**：白名单类迁入 SystemUI 插件（`MIUISystemUIPlugin`），且新增两道检查：
+  - 签名检查 `SignatureChecker.checkSignatures`（插件内）——非白名单签名不放行；
+  - 焦点授权 `AuthSession`（`com.xiaomi.xmsf` 进程，经 xms 授权服务判定）——授权失败不上岛。
 
-两者强制返回 `true`，从而放行所有应用的焦点通知。Hook 使用 libxposed 的 `Hooker` 拦截器模型（`intercept` 直接返回 `true`），入口为 `XposedModule.onPackageReady`。
+本模块对应处理：
+
+- SystemUI 作用域：Hook 插件加载器（`PluginInstance$PluginFactory.createPluginContext`）拿到插件 `ClassLoader` 后，Hook 插件内 `canShowFocus` / `canCustomFocus` / `SignatureChecker.checkSignatures` 强制返回 `true`；同时保留对主进程同名类与旧系统的直接 Hook（OS2 兼容）。
+- XMSF 作用域：Hook `com.xiaomi.xms.auth.AuthSession.b(error)`，当授权失败回调到达时强制将错误码置 0 并触发成功回调，绕过 xms 焦点授权。
+
+Hook 使用 libxposed 的 `Hooker` 拦截器模型（`intercept` 直接返回 `true`），入口为 `XposedModule.onPackageReady`。
 
 ## 代码来源
 
