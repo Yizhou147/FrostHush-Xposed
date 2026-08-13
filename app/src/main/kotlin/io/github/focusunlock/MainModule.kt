@@ -1,4 +1,4 @@
-package com.frosthush.islandunlock
+package io.github.focusunlock
 
 import android.annotation.SuppressLint
 import android.content.Context

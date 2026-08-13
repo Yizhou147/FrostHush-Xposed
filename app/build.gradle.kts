@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.frosthush.islandunlock"
+    namespace = "io.github.focusunlock"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.frosthush.islandunlock"
+        applicationId = "io.github.focusunlock"
         minSdk = 23
         targetSdk = 36
         versionCode = 1

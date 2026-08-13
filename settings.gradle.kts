@@ -25,5 +25,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "FrostHush-Xposed"
+rootProject.name = "focus-unlock-module"
 include(":app")
